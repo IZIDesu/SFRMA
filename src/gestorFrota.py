@@ -19,7 +19,7 @@ class GestorFrota:
 
     #menu do dataset: A plataforma deve permitir carregar os dados a partir dos ficheiros CSV fornecidos no Moodle: robots.csv, locations.csv e tasks.csv
      #O ficheiro de tarefas poderá conter tarefas iniciais e deverá incluir, no mínimo: identificador, descrição, origem, destino, prioridade e estado.
-    def carregar_datasets(self,escolha,acao): #1
+    def carregar_datasets(self, escolha, acao): #1
 
         if escolha == 0:
             None
@@ -84,10 +84,11 @@ class GestorFrota:
     #menu da listagem dos robôs
      #• Apresentar, pelo menos, identificador, modelo, bateria, localização e estado.
      #• A listagem deverá ser ordenada pelo identificador do robô.
-    def listar_robos(self,escolha,acao, repeticao=True): 
-        pos_alinhamento_lista=[7,15,10,10,30,20,0]
+    def listar_robos(self, escolha, acao, repeticao=True): 
+        
         while repeticao: #entra em loop se o argumento/(variavel local) for "True"
             #print(f"{escolha} é {type(escolha)}")
+            pos_alinhamento_lista=[7,15,10,10,30,20,0]
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
                 continue
@@ -141,7 +142,7 @@ class GestorFrota:
     #menu da consulta dos robôs
      #• Pesquisar o robô pelo identificador.
      #• Informar o utilizador caso o robô não exista.
-    def consultar_robo(self,escolha,acao,impressao=True,repeticao=True,get_pos=False,get_consulta=False): #3
+    def consultar_robo(self, escolha, acao, impressao=True, repeticao=True, get_pos=False, get_consulta=False): #3
         while repeticao: #entra em loop se o argumento/(variavel local) for "True" 
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
@@ -177,7 +178,7 @@ class GestorFrota:
     #Listar localizacoes
      #• Apresentar código, nome e distância/valor de referência associado.
      #• Ordenar a listagem alfabeticamente pelo nome ou pelo código.
-    def listar_localizacoes(self,escolha,acao, repeticao=True): #4
+    def listar_localizacoes(self, escolha, acao, repeticao=True): #4
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
@@ -215,7 +216,7 @@ class GestorFrota:
      #• A origem e o destino devem corresponder a localizações existentes.
      #• O identificador da tarefa não pode estar repetido.
      #• A prioridade deve ser validada.
-    def criar_tarefa(self,escolha,acao, repeticao=True):
+    def criar_tarefa(self, escolha, acao, repeticao=True):
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
@@ -234,7 +235,7 @@ class GestorFrota:
     #Listar tarefas: A plataforma deve permitir apresentar todas as tarefas existentes
      #• Apresentar identificador, descrição, origem, destino, prioridade, estado e robô atribuído.
      #• Permitir distinguir tarefas pendentes, atribuídas, em execução, concluídas e canceladas.
-    def listar_tarefas(escolha,acao, repeticao=True):
+    def listar_tarefas(escolha, acao, repeticao=True):
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
@@ -247,7 +248,7 @@ class GestorFrota:
      #• O robô deve possuir um nível de bateria igual ou superior a 25%.
      #• A tarefa deve encontrar-se no estado pendente.
      #• Após a atribuição, a tarefa passa ao estado atribuída e o robô passa ao estado ocupado.
-    def atribuir_tarefa_robo(self,escolha,acao, repeticao=True):
+    def atribuir_tarefa_robo(self, escolha, acao, repeticao=True):
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
@@ -261,7 +262,7 @@ class GestorFrota:
      #• No final da execução, a localização do robô deve passar a corresponder ao destino da
      #tarefa.
      #• A tarefa deve passar ao estado concluída e o robô deve regressar ao estado disponível.
-    def executar_tarefa(self,escolha,acao, repeticao=True):
+    def executar_tarefa(self, escolha, acao, repeticao=True):
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
@@ -272,7 +273,7 @@ class GestorFrota:
      #• O robô deve existir.
      #• O carregamento deve atualizar o nível de bateria para 100%.
      #• O estado do robô deve ser atualizado de forma coerente durante e após o carregamento.
-    def carregar_bateria_robo(self,escolha,acao, repeticao=True):
+    def carregar_bateria_robo(self, escolha, acao, repeticao=True):
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
@@ -283,7 +284,7 @@ class GestorFrota:
      #• Apresentar o número total de robôs.
      #• Apresentar quantos robôs se encontram disponíveis, ocupados, em carregamento e indisponíveis.
      #• Calcular e apresentar a bateria média da frota.
-    def consultar_estado_frota(self,escolha,acao, repeticao=True):
+    def consultar_estado_frota(self, escolha, acao, repeticao=True):
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
@@ -294,7 +295,7 @@ class GestorFrota:
      #• Pesquisar a tarefa pelo seu identificador.
      #• Permitir alterar descrição, origem, destino e prioridade.
      #• Não permitir alterações incoerentes com o estado da tarefa, por exemplo alterar uma tarefa já concluída.
-    def editar_tarefa(self,escolha,acao, repeticao=True):
+    def editar_tarefa(self, escolha, acao, repeticao=True):
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
@@ -305,7 +306,7 @@ class GestorFrota:
      #• Pesquisar a tarefa pelo seu identificador.
      #• Apenas tarefas pendentes ou canceladas poderão ser removidas.
      #• Após a remoção, apresentar confirmação ao utilizador.
-    def apagar_tarefa(self,escolha,acao, repeticao=True):
+    def apagar_tarefa(self, escolha, acao, repeticao=True):
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop

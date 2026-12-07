@@ -8,7 +8,7 @@ def terminal_func(cls=False,cursor_mv=False,cursor_pos=[1,1]):
 
 
 
-def aguardar_input(entrada="",acao=False, valor=False,lista=False):
+def aguardar_input(entrada="", acao=False, valor=False, lista=False):
     if acao:
         if entrada:
             print(f"{entrada} não é uma ação valida!")
@@ -57,14 +57,22 @@ def is_valid_number(string,array,return_int=True):
     # deixa o utilizador introduzir a opção e retorna a mesma
 
 
-def menu(numero_do_menu=0,input_on=True,no_menu=False):
+def menu(numero_do_menu=0,input_on=True,no_menu=False,title=False,list_acoes=False):
     if not no_menu: #Verifica se o argumento "no_menu" for "False"
         if numero_do_menu == 0: #Verifica se o argumento "numero_do_menu" é 0
             print(f"=============== ROBOFLEET ===============") #imprime o cabeçalho
         else: #Verifica se o argumento "numero_do_menu" é diferente de 0
-            print(f"=============== {acoes[0][numero_do_menu]} ===============") #imprime o cabeçalho da respetiva instrução
-        for acao in range(len(acoes[numero_do_menu])): #loop para ilustrar todas as opções do menu
-            print(f"{acao}. {acoes[numero_do_menu][acao]}") #ilustra o numero da ação mais a ação em si
+            print(title)
+            if title:
+                print(f"=============== {title} ===============")
+            else:
+                print(f"=============== {acoes[0][numero_do_menu]} ===============") #imprime o cabeçalho da respetiva instrução
+        if list_acoes:
+            for acao in range(len(list_acoes)): #loop para ilustrar todas as opções do menu
+                print(f"{acao}. {list_acoes[acao]}") #ilustra o numero da ação mais a ação em si
+        else:
+            for acao in range(len(acoes[numero_do_menu])): #loop para ilustrar todas as opções do menu
+                print(f"{acao}. {acoes[numero_do_menu][acao]}") #ilustra o numero da ação mais a ação em si
     if input_on: #Verifica se o argumento "input_on" é "True"
         resposta = input("Escolha uma opção:\n") #imprime a mensagem ao utilizador
         terminal_func(True, True) #Limpa o terminal e coloca o cursor na primeira linha
@@ -94,12 +102,12 @@ acoes = [#menu inicial
          #• Apresentar, pelo menos, identificador, modelo, bateria, localização e estado.
          #• A listagem deverá ser ordenada pelo identificador do robô.
         ["Sair", 
-        "Apresentar toda a informação",
-        "Apresentar informação reduzida",
-        "Apresentar apenas os disponiveis",
-        "Apresentar apenas os indisponiveis",
-        "Apresentar apenas os ocupados",
-        "Apresentar apenas os a carregar"],
+         "Apresentar toda a informação",
+         "Apresentar informação reduzida",
+         "Apresentar apenas os disponiveis",
+         "Apresentar apenas os indisponiveis",
+         "Apresentar apenas os ocupados",
+         "Apresentar apenas os a carregar"],
 
         #menu da consulta dos robôs
          #• Pesquisar o robô pelo identificador.
