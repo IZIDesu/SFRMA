@@ -60,6 +60,8 @@ class GestorFrota:
 
             for linha in f_tarefas:
                 linha_curtada = linha.strip().split(",")
+                if "id" in linha_curtada[0]:
+                    linha_curtada[0] = "id"
                 self.lista_tarefas.append(linha_curtada)
 
             for linha in f_local:
@@ -110,7 +112,7 @@ class GestorFrota:
                             continue
                         
 
-                        elif not (escolha == 1 or "modelo" in robo.ilustrar_info() or escolha == 3 and "disponivel" in robo.ilustrar_info() or escolha == 4 and "indisponivel" in robo.ilustrar_info() or escolha == 5 and "ocupado" in robo.ilustrar_info() or escolha == 6 and "carregamento" in robo.ilustrar_info()):
+                        elif not (escolha == 1 or "modelo" in robo.ilustrar_info() or escolha == 3 and "disponivel" in robo.ilustrar_info() and not "indisponivel" in robo.ilustrar_info() or escolha == 4 and "indisponivel" in robo.ilustrar_info() or escolha == 5 and "ocupado" in robo.ilustrar_info() or escolha == 6 and "carregamento" in robo.ilustrar_info()):
                             continue
                         else:
                             #print(robo.ilustrar_info())
@@ -222,9 +224,27 @@ class GestorFrota:
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
                 continue
 
-            if escolha == 1: #Verifica se o argumento "escolha" é 1
-                for etapa in range(10):
-                    None
+            elif escolha == 1: #Verifica se o argumento "escolha" é 1
+                if self.lista_tarefas:
+                    for tarefa in self.lista_tarefas:
+                        #print(tarefa)
+                        #tarefa_curtada = tarefa.split(",")
+                        #if escolha == 2: #verifica se o argumento "escolha" é 2
+                        pos_alinhamento_lista = [10,25,15,15,15,15,15]
+                        robo_counter = 0
+                        for item in tarefa[:2]:
+                            #print(item)
+                            print(f"{item:<{pos_alinhamento_lista[robo_counter]}}",end="")
+                            robo_counter += 1
+                        print()
+                #print(self.lista_tarefas)
+                while True:
+                    opcao = menu(1,title="",list_acoes=["Sair","Que tarefa queres atribuir? (inserir ID ou apenas o número)","A qual robo?"])
+                    if opcao == 0:
+                        break
+                    if opcao == 1:
+                        id_tarefa = menu()
+
                 #Tarefa(menu(acao))
                 
 
@@ -239,6 +259,23 @@ class GestorFrota:
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
+            
+            elif escolha == 1: #Verifica se o argumento "escolha" é 1
+                if self.lista_tarefas:
+                    for tarefa in self.lista_tarefas:
+                        #print(tarefa)
+                        #tarefa_curtada = tarefa.split(",")
+                        #if escolha == 2: #verifica se o argumento "escolha" é 2
+                        pos_alinhamento_lista = [10,25,15,15,15,15,15]
+                        robo_counter = 0
+                        for item in tarefa:
+                            #print(item)
+                            print(f"{item:<{pos_alinhamento_lista[robo_counter]}}",end="")
+                            robo_counter += 1
+                        print()
+                #print(self.lista_tarefas)
+                #Tarefa(menu(acao))
+
             if repeticao:
                 escolha = is_valid_number(menu(acao), acoes[acao])
                 

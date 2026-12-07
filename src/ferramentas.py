@@ -96,7 +96,7 @@ acoes = [#menu inicial
         #menu do dataset: A plataforma deve permitir carregar os dados a partir dos ficheiros CSV fornecidos no Moodle: robots.csv, locations.csv e tasks.csv
          #O ficheiro de tarefas poderá conter tarefas iniciais e deverá incluir, no mínimo: identificador, descrição, origem, destino, prioridade e estado.
         ["Sair", 
-        "Carregar datasets"],
+         "Carregar datasets"],
 
         #menu da listagem dos robôs
          #• Apresentar, pelo menos, identificador, modelo, bateria, localização e estado.
