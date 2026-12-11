@@ -314,6 +314,8 @@ class GestorFrota:
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
+            if escolha==1:
+                print("em construção")
             if repeticao:
                 escolha = is_valid_number(menu(acao), acoes[acao])
 

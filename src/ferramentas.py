@@ -162,7 +162,8 @@ acoes = [#menu inicial
          #• O robô deve existir.
          #• O carregamento deve atualizar o nível de bateria para 100%.
          #• O estado do robô deve ser atualizado de forma coerente durante e após o carregamento.
-        ["Sair"], 
+        ["Sair",
+         "escolher robô para ser carrgado"], 
 
         #Consultar estado da frota: A plataforma deve apresentar um resumo do estado da frota e das tarefas
          #• Apresentar o número total de robôs.
