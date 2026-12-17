@@ -135,7 +135,8 @@ class GestorFrota:
                     
                     aguardar_input()
                 else:
-                    aguardar_input(entrada=self.lista_robos,lista=True)
+                    aguardar_input("Datasets não estão carregados!")
+                    self.carregar_datasets(is_valid_number(menu(1),acoes[1]),1)
             #except Exception as e:
             #    aguardar_input(entrada=e,lista=True)
 
@@ -151,7 +152,7 @@ class GestorFrota:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
             elif escolha == 1: #Verifica se o argumento "escolha" é 1
-                robo_consultar = menu(no_menu=True)
+                robo_consultar = menu(no_menu=True,input_on_text="Introduza o id do robô:\n")
                 #print(f"Pesquisa: {robo_consultar}\nlista_robos: {self.lista_robos}")
                 existe=False
                 for linha in self.lista_robos:
@@ -249,15 +250,16 @@ class GestorFrota:
                 #aguardar_input()
                 nova_tarefa = []
                 lista_perguntas = ["a descrição?\n","a origem?\n","o destino?\n","a perioridade?\n"]
-                #try:
-                novo_id_tarefa = f"T{int(ultimo_id_tarefa[1:])+1:03d}" #":03d" → isto fáz com que o texto fique com 3 caracteres e se não existir acrescenta um zero (ex: 1 → 001)
-                print(f"O id da nova tarefa é {novo_id_tarefa}")
-                nova_tarefa.append(novo_id_tarefa)
-                for i in range(4):
-                    nova_tarefa.append(input(f"Qual é {lista_perguntas[i]}"))
-                nova_tarefa.extend(["pendente"," "])
-                self.lista_tarefas.append(nova_tarefa)
-                #except Exception as e:
+                try:
+                    novo_id_tarefa = f"T{int(ultimo_id_tarefa[1:])+1:03d}" #":03d" → isto fáz com que o texto fique com 3 caracteres e se não existir acrescenta um zero (ex: 1 → 001)
+                    print(f"O id da nova tarefa é {novo_id_tarefa}")
+                    nova_tarefa.append(novo_id_tarefa)
+                    for i in range(4):
+                        nova_tarefa.append(input(f"Qual é {lista_perguntas[i]}"))
+                    nova_tarefa.extend(["pendente"," "])
+                    self.lista_tarefas.append(nova_tarefa)
+                except Exception as e:
+                    pass
                 #    #print(e)
                 #    aguardar_input("Datasets não estão carregados!")
                 #    self.carregar_datasets(is_valid_number(menu(1),acoes[1]),1)
@@ -290,6 +292,7 @@ class GestorFrota:
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
             
             elif escolha > 0: #Verifica se o argumento "escolha" é 1
+                print(escolha)
                 if self.lista_tarefas:
                     ultimo_id_tarefa = "T000"
                     for tarefa in self.lista_tarefas:
@@ -325,6 +328,9 @@ class GestorFrota:
                 
 
             if repeticao:
+                if acao != 6: #previne que quando é atualizado o dataset não fique preso a esta função
+                    repeticao = False
+                    continue
                 escolha = is_valid_number(menu(acao), acoes[acao])
                 
 
@@ -337,6 +343,27 @@ class GestorFrota:
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
+            
+            if escolha == 1:
+                ultimo_id_tarefa = self.listar_tarefas(escolha=2,acao=acao,rtn_ultimo_id_tarefa=True)
+                id_tarefa = input("introduza o id da tarefa:\n")
+                pesquisa = self.consultar_robo(escolha=1,acao=None,impressao=False,get_consulta=True)
+                if pesquisa[0]:  #o robô foi encontrado
+                    print(pesquisa[0]) 
+                else:  #o robô não foi encontrado
+                    print("Não?") 
+                #id_robo = 
+                #nova_tarefa = []
+                #lista_perguntas = ["a descrição?\n","a origem?\n","o destino?\n","a perioridade?\n"]
+                ##try:
+                #novo_id_tarefa = f"T{int(ultimo_id_tarefa[1:])+1:03d}" #":03d" → isto fáz com que o texto fique com 3 caracteres e se não existir acrescenta um zero (ex: 1 → 001)
+                #print(f"O id da nova tarefa é {novo_id_tarefa}")
+                #nova_tarefa.append(novo_id_tarefa)
+                #for i in range(4):
+                #    nova_tarefa.append(input(f"Qual é {lista_perguntas[i]}"))
+                #nova_tarefa.extend(["pendente"," "])
+                #self.lista_tarefas.append(nova_tarefa)
+#
             if repeticao:
                 escolha = is_valid_number(menu(acao), acoes[acao])
 
@@ -397,11 +424,20 @@ class GestorFrota:
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
             
             if escolha == 1:
-                id_remove = input("Introduza o id da tarefa a remover: \n")
-                for tarefa in self.lista_tarefas:
-                    if id_remove in tarefa:
-                        self.lista_tarefas.remove(tarefa)
-                        print(f"A tarefa {tarefa} foi apagada com sucesso!")
+                if self.lista_tarefas:
+                    id_remove = input("Introduza o id da tarefa a remover: \n")
+                    tarefa_encontrada = False
+                    for tarefa in self.lista_tarefas:
+                        if id_remove in tarefa:
+                            self.lista_tarefas.remove(tarefa)
+                            print(f"A tarefa {tarefa} foi apagada com sucesso!")
+                            tarefa_encontrada = True
+                    if not tarefa:
+                        print(f"A tarefa com o id {id_remove} não foi encontrada!")
+                else:
+                    aguardar_input("Datasets não estão carregados!")
+                    self.carregar_datasets(is_valid_number(menu(1),acoes[1]),1)
+
 
 
 
@@ -413,6 +449,9 @@ class GestorFrota:
         while repeticao:
             if escolha == 0:
                 repeticao = False
+            
+            if escolha == 1:
+                None
             
             if repeticao:
                 escolha = is_valid_number(menu(acao),acoes[acao])
