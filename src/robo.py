@@ -34,7 +34,8 @@ class Robo:
         self.localizacao = localizacao
 
     def esta_disponivel(self):
-        if estado == "disponivel":
+        #if estado == "disponivel": #antes: "estado" sem self não existe e dava NameError
+        if self.estado == "disponivel":
             return(True)
         else:
             return(False)

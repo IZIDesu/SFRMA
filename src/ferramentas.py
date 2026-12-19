@@ -100,8 +100,7 @@ acoes = [#menu inicial
          "Carregar bateria de um robo", 
          "Consultar estado da frota", 
          "Editar tarefa", 
-         "Apagar tarefa",
-         "Guardar"],
+         "Apagar tarefa"],
 
         #menu do dataset: A plataforma deve permitir carregar os dados a partir dos ficheiros CSV fornecidos no Moodle: robots.csv, locations.csv e tasks.csv
          #O ficheiro de tarefas poderá conter tarefas iniciais e deverá incluir, no mínimo: identificador, descrição, origem, destino, prioridade e estado.
@@ -163,7 +162,8 @@ acoes = [#menu inicial
          #• O robô deve possuir um nível de bateria igual ou superior a 25%.
          #• A tarefa deve encontrar-se no estado pendente.
          #• Após a atribuição, a tarefa passa ao estado atribuída e o robô passa ao estado ocupado.
-        ["Sair"], 
+        ["Sair", 
+         "Atribuir Tarefa"], 
 
         #Executar tarefa: A plataforma deve simular a execução de uma tarefa previamente atribuída a um robô.
          #• A tarefa deve estar atribuída a um robô válido.
@@ -172,7 +172,8 @@ acoes = [#menu inicial
          #• No final da execução, a localização do robô deve passar a corresponder ao destino da
          #tarefa.
          #• A tarefa deve passar ao estado concluída e o robô deve regressar ao estado disponível.
-        ["Sair"], 
+        ["Sair",
+        "Executar Tarefa"], 
 
         #Carregar bateria de um robo: A plataforma deve permitir simular o carregamento da bateria de um robô.
          #• O robô deve existir.
@@ -184,24 +185,23 @@ acoes = [#menu inicial
          #• Apresentar o número total de robôs.
          #• Apresentar quantos robôs se encontram disponíveis, ocupados, em carregamento e indisponíveis.
          #• Calcular e apresentar a bateria média da frota.
-        ["Sair"], 
+        ["Sair",
+         "Consultar estado da frota"], 
 
         #Editar tarefa: A plataforma deve permitir alterar uma tarefa existente.
          #• Pesquisar a tarefa pelo seu identificador.
          #• Permitir alterar descrição, origem, destino e prioridade.
          #• Não permitir alterações incoerentes com o estado da tarefa, por exemplo alterar uma tarefa já concluída.
-        ["Sair"], 
+        ["Sair",
+         "Editar tarefa"], 
 
         #Apagar tarefa: A plataforma deve permitir remover uma tarefa existente.
          #• Pesquisar a tarefa pelo seu identificador.
          #• Apenas tarefas pendentes ou canceladas poderão ser removidas.
          #• Após a remoção, apresentar confirmação ao utilizador.
-        ["Sair"], 
-
-        #Guardar: A plataforma deve conseguir guardar as alterações feitas
-         #• Guardar nos dataset as alterações nos devidos dataset
         ["Sair",
-         "Guardar nos datasets"],
+         "Apagar dados"]
+      
 ]
 
 
