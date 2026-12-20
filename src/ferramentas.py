@@ -90,6 +90,7 @@ def menu(numero_do_menu=0,input_on=True,input_on_text=None,no_menu=False,title=F
         terminal_func(True, True) #Limpa o terminal e coloca o cursor na primeira linha
         return(resposta) #retorna a mensagem que o utilizador introduziu
 
+lista_prioridades = ["baixa", "media", "alta"]
 acoes = [#menu inicial
         ["Sair",
          "Carregar datasets",
@@ -182,19 +183,22 @@ acoes = [#menu inicial
          #• O robô deve existir.
          #• O carregamento deve atualizar o nível de bateria para 100%.
          #• O estado do robô deve ser atualizado de forma coerente durante e após o carregamento.
-        ["Sair"], 
+        ["Sair",
+         "Escolher robô para ser carrgado"], 
 
         #Consultar estado da frota: A plataforma deve apresentar um resumo do estado da frota e das tarefas
          #• Apresentar o número total de robôs.
          #• Apresentar quantos robôs se encontram disponíveis, ocupados, em carregamento e indisponíveis.
          #• Calcular e apresentar a bateria média da frota.
-        ["Sair"], 
+        ["Sair",
+         "Consultar estado da frota"], 
 
         #Editar tarefa: A plataforma deve permitir alterar uma tarefa existente.
          #• Pesquisar a tarefa pelo seu identificador.
          #• Permitir alterar descrição, origem, destino e prioridade.
          #• Não permitir alterações incoerentes com o estado da tarefa, por exemplo alterar uma tarefa já concluída.
-        ["Sair"], 
+        ["Sair",
+         "Editar tarefa"], 
 
         #Apagar tarefa: A plataforma deve permitir remover uma tarefa existente.
          #• Pesquisar a tarefa pelo seu identificador.
