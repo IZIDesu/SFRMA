@@ -394,7 +394,7 @@ class GestorFrota:
                     id_robo = input("Introduza o ID do robô a carregar: ").strip()
                     robo_encontrado = False
                     for robo in self.lista_robos:
-                        if robo.id == "id": # 跳過 CSV 第一行的標題
+                        if "id" in robo.id.lower(): # 跳過 CSV 第一行的標題
                             continue
                         if robo.id.lower() == id_robo.lower():
                             robo_encontrado = True
