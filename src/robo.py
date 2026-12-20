@@ -46,8 +46,3 @@ class Robo:
         return False
 
 
-# 測試用（確認無誤後刪除）
-r1 = Robo("R001", "LIMO", "20", "BASE", "disponivel")
-print("電量20%時可用嗎？", r1.esta_disponivel())  # 應該印出 False
-r1.carregar_bateria()
-print("充電後：", r1)  # 應該印出 R001,LIMO,100.0,BASE,disponivel
