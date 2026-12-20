@@ -8,7 +8,11 @@ def terminal_func(cls=False,cursor_mv=False,cursor_pos=[1,1]):
 
 
 
-def aguardar_input(entrada="", acao=False, valor=False, lista=False):
+def aguardar_input(entrada="", #Texto ilustrado 
+                   acao=False, #existe alguma alteração?
+                   valor=False, #É para ser um valor valido?
+                   lista=False #É para ser uma lista?
+                   ):
     if acao:
         if entrada:
             print(f"{entrada} não é uma ação valida!")
@@ -25,6 +29,9 @@ def aguardar_input(entrada="", acao=False, valor=False, lista=False):
         #return()
     elif lista:
         print(f"A lista: {entrada}\nNão é valida!")
+    
+    elif entrada:
+        print(entrada)
 
     input(f"(pressione ENTER para continuar)")
     terminal_func(cls=True, cursor_mv=True)
@@ -57,24 +64,29 @@ def is_valid_number(string,array,return_int=True):
     # deixa o utilizador introduzir a opção e retorna a mesma
 
 
-def menu(numero_do_menu=0,input_on=True,no_menu=False,title=False,list_acoes=False):
+def menu(numero_do_menu=0,input_on=True,input_on_text=None,no_menu=False,title=False,list_acoes=False):
     if not no_menu: #Verifica se o argumento "no_menu" for "False"
         if numero_do_menu == 0: #Verifica se o argumento "numero_do_menu" é 0
             print(f"=============== ROBOFLEET ===============") #imprime o cabeçalho
         else: #Verifica se o argumento "numero_do_menu" é diferente de 0
-            print(title)
+            #print(title)
             if title:
                 print(f"=============== {title} ===============")
             else:
                 print(f"=============== {acoes[0][numero_do_menu]} ===============") #imprime o cabeçalho da respetiva instrução
         if list_acoes:
             for acao in range(len(list_acoes)): #loop para ilustrar todas as opções do menu
-                print(f"{acao}. {list_acoes[acao]}") #ilustra o numero da ação mais a ação em si
+                print(f"{acao:>2}. {list_acoes[acao]}") #ilustra o numero da ação mais a ação em si
+        elif list_acoes == None:
+            pass
         else:
             for acao in range(len(acoes[numero_do_menu])): #loop para ilustrar todas as opções do menu
-                print(f"{acao}. {acoes[numero_do_menu][acao]}") #ilustra o numero da ação mais a ação em si
+                print(f"{acao:>2}. {acoes[numero_do_menu][acao]}") #ilustra o numero da ação mais a ação em si
     if input_on: #Verifica se o argumento "input_on" é "True"
-        resposta = input("Escolha uma opção:\n") #imprime a mensagem ao utilizador
+        if input_on_text:
+            resposta = input(input_on_text)
+        else:
+            resposta = input("Escolha uma opção:\n") #imprime a mensagem ao utilizador
         terminal_func(True, True) #Limpa o terminal e coloca o cursor na primeira linha
         return(resposta) #retorna a mensagem que o utilizador introduziu
 
@@ -91,7 +103,8 @@ acoes = [#menu inicial
          "Carregar bateria de um robo", 
          "Consultar estado da frota", 
          "Editar tarefa", 
-         "Apagar tarefa"],
+         "Apagar tarefa",
+         "Guardar"],
 
         #menu do dataset: A plataforma deve permitir carregar os dados a partir dos ficheiros CSV fornecidos no Moodle: robots.csv, locations.csv e tasks.csv
          #O ficheiro de tarefas poderá conter tarefas iniciais e deverá incluir, no mínimo: identificador, descrição, origem, destino, prioridade e estado.
@@ -140,14 +153,21 @@ acoes = [#menu inicial
         #Listar tarefas: A plataforma deve permitir apresentar todas as tarefas existentes
          #• Apresentar identificador, descrição, origem, destino, prioridade, estado e robô atribuído.
          #• Permitir distinguir tarefas pendentes, atribuídas, em execução, concluídas e canceladas.
-        ["Sair"], 
+        ["Sair",
+         "Listar tarefas",
+         "Listar pendentes",
+         "Listar tarefas atribuidas",
+         "Listar tarefas em execucao",
+         "Listar tarefas cancelada", 
+         "Listar tarefas concluida"],
         
         #Atribuir tarefa a um robo: A plataforma deve permitir atribuir uma tarefa pendente a um robô.
          #• O robô deve existir e estar disponível.
          #• O robô deve possuir um nível de bateria igual ou superior a 25%.
          #• A tarefa deve encontrar-se no estado pendente.
          #• Após a atribuição, a tarefa passa ao estado atribuída e o robô passa ao estado ocupado.
-        ["Sair"], 
+        ["Sair",
+         "Atribuir tarefa a um robo"], 
 
         #Executar tarefa: A plataforma deve simular a execução de uma tarefa previamente atribuída a um robô.
          #• A tarefa deve estar atribuída a um robô válido.
@@ -181,7 +201,13 @@ acoes = [#menu inicial
          #• Pesquisar a tarefa pelo seu identificador.
          #• Apenas tarefas pendentes ou canceladas poderão ser removidas.
          #• Após a remoção, apresentar confirmação ao utilizador.
-        ["Sair"], 
+        ["Sair",
+         "Apagar Tarefa"], 
+
+        #Guardar: A plataforma deve conseguir guardar as alterações feitas
+         #• Guardar nos dataset as alterações nos devidos dataset
+        ["Sair",
+         "Guardar nos datasets"],
 ]
 
 

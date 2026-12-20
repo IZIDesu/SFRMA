@@ -13,24 +13,25 @@ class GestorFrota:
         self.dir_local = "data/locations.csv"
 
 
-                                            ############################################
-                                            ###### Pertencem á Lista de funções ########
-                                            ############################################
+                                        #############################################
+                                        ####### Pertencem á Lista de funções ########
+                                        #############################################
 
     #menu do dataset: A plataforma deve permitir carregar os dados a partir dos ficheiros CSV fornecidos no Moodle: robots.csv, locations.csv e tasks.csv
      #O ficheiro de tarefas poderá conter tarefas iniciais e deverá incluir, no mínimo: identificador, descrição, origem, destino, prioridade e estado.
-    def carregar_datasets(self, escolha, acao): #1
+    def carregar_datasets(self, escolha, acao, input_action=True): #1
 
         if escolha == 0:
             None
         elif escolha == 1:
             #print(self.dir_robos)
             try:
-                f_robos = open(self.dir_robos,"r") #f → ficheiro
+                f_robos = open(self.dir_robos,"r") #f_ → ficheiro
                 f_tarefas = open(self.dir_tarefas,"r")
                 f_local = open(self.dir_local,"r")
             except:
                 input("Ficheiro não encontrado\n(Pressione ENTER para continuar)")
+                lista_caminhos = [self.dir_robos, self.dir_tarefas, self.dir_local]
                 repeticao = False
                 return
 
@@ -72,8 +73,9 @@ class GestorFrota:
             f_robos.close()
             f_tarefas.close()
             f_local.close()
-            print("Ficheiros carregados com sucesso!")
-            aguardar_input()
+            if input_action:
+                print("Ficheiros carregados com sucesso!")
+                aguardar_input()
 
 
 
@@ -133,7 +135,8 @@ class GestorFrota:
                     
                     aguardar_input()
                 else:
-                    aguardar_input(entrada=self.lista_robos,lista=True)
+                    aguardar_input("Datasets não estão carregados!")
+                    self.carregar_datasets(is_valid_number(menu(1),acoes[1]),1)
             #except Exception as e:
             #    aguardar_input(entrada=e,lista=True)
 
@@ -149,7 +152,7 @@ class GestorFrota:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
             elif escolha == 1: #Verifica se o argumento "escolha" é 1
-                robo_consultar = menu(no_menu=True)
+                robo_consultar = menu(no_menu=True,input_on_text="Introduza o id do robô:\n")
                 #print(f"Pesquisa: {robo_consultar}\nlista_robos: {self.lista_robos}")
                 existe=False
                 for linha in self.lista_robos:
@@ -225,25 +228,52 @@ class GestorFrota:
                 continue
 
             elif escolha == 1: #Verifica se o argumento "escolha" é 1
-                if self.lista_tarefas:
-                    for tarefa in self.lista_tarefas:
-                        #print(tarefa)
-                        #tarefa_curtada = tarefa.split(",")
-                        #if escolha == 2: #verifica se o argumento "escolha" é 2
-                        pos_alinhamento_lista = [10,25,15,15,15,15,15]
-                        robo_counter = 0
-                        for item in tarefa[:2]:
-                            #print(item)
-                            print(f"{item:<{pos_alinhamento_lista[robo_counter]}}",end="")
-                            robo_counter += 1
-                        print()
+                #if self.lista_tarefas:
+                menu(acao, input_on=False,title="Lista de Tarefas Existentes",list_acoes=None)
+                ultimo_id_tarefa=self.listar_tarefas(1,acao,rtn_ultimo_id_tarefa=True)
+                #print("ultimo_id_tarefa",ultimo_id_tarefa)
+                    #print("=============== Lista de Tarefas Existentes ===============")
+                    #ultimo_id_tarefa = "T000"
+                    #for tarefa in self.lista_tarefas:
+                    #    #print(tarefa)
+                    #    #tarefa_curtada = tarefa.split(",")
+                    #    #if escolha == 2: #verifica se o argumento "escolha" é 2
+                    #    pos_alinhamento_lista = [10,25,15,15,15,15,15]
+                    #    robo_counter = 0
+                    #    for item in tarefa[:5]:
+                    #        #print(item)
+                    #        print(f"{item:<{pos_alinhamento_lista[robo_counter]}}",end="")
+                    #        if robo_counter == 0:
+                    #            ultimo_id_tarefa = item
+                    #        robo_counter += 1
+                    #    print()
+                #aguardar_input()
+                nova_tarefa = []
+                lista_perguntas = ["a descrição?\n","a origem?\n","o destino?\n","a perioridade?\n"]
+                try:
+                    novo_id_tarefa = f"T{int(ultimo_id_tarefa[1:])+1:03d}" #":03d" → isto fáz com que o texto fique com 3 caracteres e se não existir acrescenta um zero (ex: 1 → 001)
+                    print(f"O id da nova tarefa é {novo_id_tarefa}")
+                    nova_tarefa.append(novo_id_tarefa)
+                    for i in range(4):
+                        nova_tarefa.append(input(f"Qual é {lista_perguntas[i]}"))
+                    nova_tarefa.extend(["pendente"," "])
+                    self.lista_tarefas.append(nova_tarefa)
+                except Exception as e:
+                    pass
+                #    #print(e)
+                #    aguardar_input("Datasets não estão carregados!")
+                #    self.carregar_datasets(is_valid_number(menu(1),acoes[1]),1)
+                #    #continue
+                #nova_tarefa.append("")
                 #print(self.lista_tarefas)
-                while True:
-                    opcao = menu(1,title="",list_acoes=["Sair","Que tarefa queres atribuir? (inserir ID ou apenas o número)","A qual robo?"])
-                    if opcao == 0:
-                        break
-                    if opcao == 1:
-                        id_tarefa = menu()
+                #while True:
+                #    list_acoes=["Sair","Que tarefa queres atribuir? (inserir ID ou apenas o número)","A qual robo?"]
+                #    opcao = is_valid_number(menu(False,title="",list_acoes=list_acoes),list_acoes)
+                #    if opcao == 0:
+                #        print("Break")
+                #        break
+                #    if opcao == 1:
+                #        id_tarefa = menu()
 
                 #Tarefa(menu(acao))
                 
@@ -255,14 +285,24 @@ class GestorFrota:
     #Listar tarefas: A plataforma deve permitir apresentar todas as tarefas existentes
      #• Apresentar identificador, descrição, origem, destino, prioridade, estado e robô atribuído.
      #• Permitir distinguir tarefas pendentes, atribuídas, em execução, concluídas e canceladas.
-    def listar_tarefas(escolha, acao, repeticao=True):
+    def listar_tarefas(self, escolha, acao, repeticao=True, rtn_ultimo_id_tarefa=False):
+        #self.carregar_datasets(1, None, input_action=False)
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
             
-            elif escolha == 1: #Verifica se o argumento "escolha" é 1
+            elif escolha > 0: #Verifica se o argumento "escolha" é 1
+                print(escolha)
                 if self.lista_tarefas:
+                    ultimo_id_tarefa = "T000"
                     for tarefa in self.lista_tarefas:
+                        if not (escolha==1 or "id" in tarefa or
+                                escolha==2 and "pendente" in tarefa or 
+                                escolha==3 and "atribuida" in tarefa or 
+                                escolha==4 and "em_execucao" in tarefa or 
+                                escolha==5 and "cancelada" in tarefa or
+                                escolha==6 and "concluida" in tarefa):
+                                continue
                         #print(tarefa)
                         #tarefa_curtada = tarefa.split(",")
                         #if escolha == 2: #verifica se o argumento "escolha" é 2
@@ -271,12 +311,26 @@ class GestorFrota:
                         for item in tarefa:
                             #print(item)
                             print(f"{item:<{pos_alinhamento_lista[robo_counter]}}",end="")
+                            if robo_counter == 0 and rtn_ultimo_id_tarefa:
+                                ultimo_id_tarefa = item
                             robo_counter += 1
                         print()
+                    if rtn_ultimo_id_tarefa:
+                        return ultimo_id_tarefa
+                    
+                    aguardar_input()
+                
+                else:
+                    aguardar_input("Datasets não estão carregados!")
+                    self.carregar_datasets(is_valid_number(menu(1),acoes[1]),1)
                 #print(self.lista_tarefas)
                 #Tarefa(menu(acao))
+                
 
             if repeticao:
+                if acao != 6: #previne que quando é atualizado o dataset não fique preso a esta função
+                    repeticao = False
+                    continue
                 escolha = is_valid_number(menu(acao), acoes[acao])
                 
 
@@ -289,6 +343,27 @@ class GestorFrota:
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
+            
+            if escolha == 1:
+                ultimo_id_tarefa = self.listar_tarefas(escolha=2,acao=acao,rtn_ultimo_id_tarefa=True)
+                id_tarefa = input("introduza o id da tarefa:\n")
+                pesquisa = self.consultar_robo(escolha=1,acao=None,impressao=False,get_consulta=True)
+                if pesquisa[0]:  #o robô foi encontrado
+                    print(pesquisa[0]) 
+                else:  #o robô não foi encontrado
+                    print("Não?") 
+                #id_robo = 
+                #nova_tarefa = []
+                #lista_perguntas = ["a descrição?\n","a origem?\n","o destino?\n","a perioridade?\n"]
+                ##try:
+                #novo_id_tarefa = f"T{int(ultimo_id_tarefa[1:])+1:03d}" #":03d" → isto fáz com que o texto fique com 3 caracteres e se não existir acrescenta um zero (ex: 1 → 001)
+                #print(f"O id da nova tarefa é {novo_id_tarefa}")
+                #nova_tarefa.append(novo_id_tarefa)
+                #for i in range(4):
+                #    nova_tarefa.append(input(f"Qual é {lista_perguntas[i]}"))
+                #nova_tarefa.extend(["pendente"," "])
+                #self.lista_tarefas.append(nova_tarefa)
+#
             if repeticao:
                 escolha = is_valid_number(menu(acao), acoes[acao])
 
@@ -349,5 +424,36 @@ class GestorFrota:
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
+            
+            if escolha == 1:
+                if self.lista_tarefas:
+                    id_remove = input("Introduza o id da tarefa a remover: \n")
+                    tarefa_encontrada = False
+                    for tarefa in self.lista_tarefas:
+                        if id_remove in tarefa:
+                            self.lista_tarefas.remove(tarefa)
+                            print(f"A tarefa {tarefa} foi apagada com sucesso!")
+                            tarefa_encontrada = True
+                    if not tarefa:
+                        print(f"A tarefa com o id {id_remove} não foi encontrada!")
+                else:
+                    aguardar_input("Datasets não estão carregados!")
+                    self.carregar_datasets(is_valid_number(menu(1),acoes[1]),1)
+
+
+
+
             if repeticao:
                 escolha = is_valid_number(menu(acao), acoes[acao])
+
+
+    def guardar(self, escolha, acao, repeticao=True):
+        while repeticao:
+            if escolha == 0:
+                repeticao = False
+            
+            if escolha == 1:
+                None
+            
+            if repeticao:
+                escolha = is_valid_number(menu(acao),acoes[acao])
