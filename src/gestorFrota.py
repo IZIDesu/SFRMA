@@ -381,7 +381,7 @@ class GestorFrota:
             if repeticao:
                 escolha = is_valid_number(menu(acao), acoes[acao])
 
-    #Carregar bateria de um robo: A plataforma deve permitir simular o carregamento da bateria de um robô.
+        #Carregar bateria de um robo: A plataforma deve permitir simular o carregamento da bateria de um robô.
      #• O robô deve existir.
      #• O carregamento deve atualizar o nível de bateria para 100%.
      #• O estado do robô deve ser atualizado de forma coerente durante e após o carregamento.
@@ -389,10 +389,33 @@ class GestorFrota:
         while repeticao:
             if escolha == 0: #Verifica se o argumento "escolha" é 0
                 repeticao = False #mete a variavel repeticao como falso, parando o loop
-            if escolha==1:
-                print("em construção")
+            elif escolha == 1:
+                if self.lista_robos:
+                    id_robo = input("Introduza o ID do robô a carregar: ").strip()
+                    robo_encontrado = False
+                    for robo in self.lista_robos:
+                        if robo.id == "id": # 跳過 CSV 第一行的標題
+                            continue
+                        if robo.id.lower() == id_robo.lower():
+                            robo_encontrado = True
+                            if robo.bateria >= 100:
+                                print(f"O robô {robo.id} já tem a bateria a 100%!")
+                            else:
+                                robo.estado = "carregamento" # 充電中的狀態更新 (RF11)
+                                print(f"A carregar o robô {robo.id}...")
+                                robo.carregar_bateria() # 呼叫你在 robo.py 寫的方法，把電量變 100% 並設為 disponivel
+                                print(f"O robô {robo.id} foi carregado com sucesso! Bateria: {robo.bateria}% | Estado: {robo.estado}")
+                            break
+                    if not robo_encontrado:
+                        print(f"O robô com o ID '{id_robo}' não foi encontrado!")
+                    aguardar_input()
+                else:
+                    aguardar_input("Datasets não estão carregados!")
+                    self.carregar_datasets(is_valid_number(menu(1), acoes[1]), 1)
+
             if repeticao:
                 escolha = is_valid_number(menu(acao), acoes[acao])
+
 
     #Consultar estado da frota: A plataforma deve apresentar um resumo do estado da frota e das tarefas
      #• Apresentar o número total de robôs.
