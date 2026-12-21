@@ -1,5 +1,5 @@
 ﻿id,modelo,bateria,localizacao,estado
-R001,LIMO,86,LAB,a
+R001,LIMO,86,LAB,disponivel
 R002,LIMO,58,ARM,ocupado
 R003,TurtleBot3,22,SALA1,disponivel
 R004,Pioneer 3-DX,14,BASE,carregamento

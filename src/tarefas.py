@@ -22,4 +22,25 @@ class Tarefa:
         self.robo_atribuido = robo_atribuido
 
     def __str__(self): #com o __str__ posso fazer print qualquer class Tarefa, e vai mostrar o print a baixo
-        return f"id: {self.id} \ndescrição: {self.descricao} \norigem: {self.origem} \ndestino: {self.destino} \nprioridade: {self.prioridade} \nestado: {self.estado} \nrobo atribuido: {self.robo_atribuido}"
+        return f"{self.id},{self.descricao},{self.origem},{self.destino},{self.prioridade},{self.estado},{self.robo_atribuido}"
+
+    def ilustrar_info(self, id=False, modelo=False, bateria=False, localizacao=False, estado=False, all=True):
+        if not all:
+            to_return = ""
+            if id:
+                to_return += self.id + ","
+            if descricao:
+                to_return += self.descricao + ","
+            if origem:
+                to_return += self.origem + ","
+            if destino:
+                to_return += self.destino + ","
+            if prioridade:
+                to_return += self.prioridade + ","
+            if estado:
+                to_return += self.estado + ","
+            if robo_atribuido:
+                to_return += self.robo_atribuido + ","
+            return to_return
+        else:
+            return f"{self.id},{self.descricao},{self.origem},{self.destino},{self.prioridade},{self.estado},{self.robo_atribuido}"

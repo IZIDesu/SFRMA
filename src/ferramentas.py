@@ -1,4 +1,6 @@
 
+animation_mode = True
+animation_tick = 199999
 
 def terminal_func(cls=False,cursor_mv=False,cursor_pos=[1,1]):
     if cls:
@@ -177,7 +179,8 @@ acoes = [#menu inicial
          #• No final da execução, a localização do robô deve passar a corresponder ao destino da
          #tarefa.
          #• A tarefa deve passar ao estado concluída e o robô deve regressar ao estado disponível.
-        ["Sair"], 
+        ["Sair",
+         "Executar tarefa"], 
 
         #Carregar bateria de um robo: A plataforma deve permitir simular o carregamento da bateria de um robô.
          #• O robô deve existir.

@@ -1,4 +1,4 @@
-﻿id,descricao,origem,destino,prioridade,estado,robo_atribuido
+id,descricao,origem,destino,prioridade,estado,robo_atribuido
 T001,Transportar material,SALA1,OFIC,alta,pendente,
 T002,Entregar equipamento,CORR1,LAB,media,pendente,
 T003,Recolher componentes,OFIC,REC,baixa,pendente,
@@ -71,3 +71,4 @@ T069,Verificar corredor,BIB,SALA3,baixa,concluida,R010
 T070,Transportar sensores,BASE,BIB,alta,cancelada,
 T071,Entregar bateria,SALA1,SALA2,media,pendente,
 T072,Recolher equipamento,CORR1,AUD,baixa,pendente,
+T073,TESTE,ARM,BIB,baixa,pendente,

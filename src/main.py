@@ -30,7 +30,8 @@ class Main:
                          self.gestorFrota.carregar_bateria_robo, 
                          self.gestorFrota.consultar_estado_frota, 
                          self.gestorFrota.editar_tarefa, 
-                         self.gestorFrota.apagar_tarefa]
+                         self.gestorFrota.apagar_tarefa,
+                         self.gestorFrota.guardar]
         while self.running:
             acao = is_valid_number(menu(), acoes[0])
             if acao == 0:
